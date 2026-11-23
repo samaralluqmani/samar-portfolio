@@ -1,28 +1,30 @@
+import Image from "next/image";
+import Icon from "./components/Icon";
 import Navbar from "./components/Navbar";
 import Reveal from "./components/Reveal";
 const orbitSkills = [
   {
     title: "AI",
     subtitle: "Artificial Intelligence",
-    icon: "🧠",
+    icon: "chip" as const,
     position: "orbit-card-one",
   },
   {
     title: "Data",
     subtitle: "Data Analytics",
-    icon: "📊",
+    icon: "chart" as const,
     position: "orbit-card-two",
   },
   {
     title: "ML",
     subtitle: "Machine Learning",
-    icon: "✨",
+    icon: "spark" as const,
     position: "orbit-card-three",
   },
   {
     title: "Python",
     subtitle: "Development",
-    icon: "🐍",
+    icon: "code" as const,
     position: "orbit-card-four",
   },
 ];
@@ -163,7 +165,7 @@ export default function Home() {
         <div className="stars" />
         <div className="noise-overlay" />
 
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-16 px-6 py-20 lg:grid-cols-[0.95fr_1.05fr] lg:px-10">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-16 px-6 pb-14 pt-8 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:px-10">
           {/* Left */}
           <div>
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-purple-300/20 bg-purple-300/5 px-4 py-2 text-sm text-purple-100 backdrop-blur">
@@ -172,7 +174,7 @@ export default function Home() {
             </div>
 
             <p className="mb-4 text-lg text-slate-200">
-              Hi, I&apos;m <span>👋</span>
+              Hi, I&apos;m
             </p>
 
             <h1 className="hero-name">
@@ -196,12 +198,12 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap gap-4">
               <a href="#projects" className="primary-button">
                 View Projects
-                <span>→</span>
+                <Icon name="arrow" />
               </a>
 
               <a href="#contact" className="secondary-button">
                 Contact Me
-                <span>✉</span>
+                <Icon name="mail" />
               </a>
             </div>
 
@@ -217,7 +219,7 @@ export default function Home() {
                 aria-label="GitHub"
                 className="social-button"
               >
-                GH
+                <Icon name="github" />
               </a>
 
               <a
@@ -227,7 +229,7 @@ export default function Home() {
                 aria-label="LinkedIn"
                 className="social-button"
               >
-                in
+                <Icon name="linkedin" />
               </a>
 
               <a
@@ -235,7 +237,7 @@ export default function Home() {
                 aria-label="Email"
                 className="social-button"
               >
-                ✉
+                <Icon name="mail" />
               </a>
             </div>
           </div>
@@ -257,12 +259,6 @@ export default function Home() {
                 Building intelligent solutions through code, analysis, and
                 creativity.
               </p>
-
-              <div className="mt-6 flex gap-2">
-                <span className="core-tag">Build</span>
-                <span className="core-tag">Analyze</span>
-                <span className="core-tag">Create</span>
-              </div>
             </div>
 
             {orbitSkills.map((skill) => (
@@ -270,7 +266,7 @@ export default function Home() {
                 key={skill.title}
                 className={`orbit-card ${skill.position}`}
               >
-                <span className="orbit-card-icon">{skill.icon}</span>
+                <Icon name={skill.icon} size={24} />
 
                 <div>
                   <p className="font-bold">{skill.title}</p>
@@ -347,7 +343,7 @@ export default function Home() {
 
                 <a href="#projects" className="about-button">
                   Explore My Projects
-                  <span>→</span>
+                  <Icon name="arrow" />
                 </a>
               </div>
             </Reveal>
@@ -459,10 +455,6 @@ export default function Home() {
                 intelligence, machine learning, data analysis, and web development.
               </p>
             </div>
-
-            <span className="projects-count">
-              04 Projects
-            </span>
           </Reveal>
 
           {/* Featured Project */}
@@ -484,15 +476,13 @@ export default function Home() {
                         <div className="browser-address">
                           slidepilot.app
                         </div>
-
-                        <div className="browser-action">
-                          ↗
-                        </div>
                       </div>
 
                       <div className="browser-content">
-                        <img
+                        <Image
                           src={project.image}
+                          fill
+                          sizes="(max-width: 700px) 92vw, (max-width: 1050px) 85vw, 680px"
                           alt={`${project.title} project preview`}
                         />
                       </div>
@@ -521,23 +511,23 @@ export default function Home() {
                     {/* Feature Flow */}
                     <div className="project-flow">
                       <div>
-                        <span className="flow-icon">📄</span>
+                        <span className="flow-icon"><Icon name="file" size={22} /></span>
                         <strong>Input</strong>
                         <small>PDF · DOCX · TXT</small>
                       </div>
 
-                      <span className="flow-arrow">→</span>
+                      <span className="flow-arrow"><Icon name="arrow" size={14} /></span>
 
                       <div>
-                        <span className="flow-icon">✨</span>
+                        <span className="flow-icon"><Icon name="spark" size={22} /></span>
                         <strong>AI</strong>
                         <small>Analyze &amp; Structure</small>
                       </div>
 
-                      <span className="flow-arrow">→</span>
+                      <span className="flow-arrow"><Icon name="arrow" size={14} /></span>
 
                       <div>
-                        <span className="flow-icon">📊</span>
+                        <span className="flow-icon"><Icon name="chart" size={22} /></span>
                         <strong>Output</strong>
                         <small>PowerPoint</small>
                       </div>
@@ -561,7 +551,7 @@ export default function Home() {
                           target="_blank"
                           rel="noreferrer"
                         >
-                          <span>⌘</span>
+                          <Icon name="github" />
                           GitHub
                         </a>
                       )}
@@ -576,7 +566,7 @@ export default function Home() {
                           {project.title === "SlidePilot"
                             ? "Watch Demo"
                             : "Live Demo"}
-                          <span>↗</span>
+                          <Icon name={project.title === "SlidePilot" ? "play" : "external"} />
                         </a>
                       )}
                     </div>
@@ -658,7 +648,7 @@ export default function Home() {
                             target="_blank"
                             rel="noreferrer"
                           >
-                            GitHub ↗
+                            GitHub <Icon name="external" size={13} />
                           </a>
                         ) : (
                           <span className="text-sm text-slate-500">
@@ -988,7 +978,7 @@ export default function Home() {
                         <ul className="experience-highlights">
                           {experience.highlights.map((highlight) => (
                             <li key={highlight}>
-                              <span>↗</span>
+                              <Icon name="external" />
                               <p>{highlight}</p>
                             </li>
                           ))}
@@ -1093,7 +1083,7 @@ export default function Home() {
                           rel="noreferrer"
                         >
                           View Credential
-                          <span>↗</span>
+                          <Icon name="external" />
                         </a>
                       ) : (
                         <span className="text-sm text-slate-500">
@@ -1118,7 +1108,7 @@ export default function Home() {
 
             <a href="/Samar_Alluqmani_CV.pdf" target="_blank" rel="noreferrer" className="all-certificates-link">
               View all certificates
-              <span>→</span>
+              <Icon name="arrow" />
             </a>
           </div>
         </div>
@@ -1147,7 +1137,7 @@ export default function Home() {
                 className="contact-main-button"
               >
                 Get in touch
-                <span>↗</span>
+                <Icon name="external" />
               </a>
             </div>
 
@@ -1156,14 +1146,14 @@ export default function Home() {
                 href="mailto:samaralluqmani658@gmail.com"
                 className="contact-card"
               >
-                <div className="contact-icon">✉</div>
+                <div className="contact-icon"><Icon name="mail" size={22} /></div>
 
                 <div>
                   <span>Email</span>
                   <strong>samaralluqmani658@gmail.com</strong>
                 </div>
 
-                <span className="contact-arrow">↗</span>
+                <span className="contact-arrow"><Icon name="external" /></span>
               </a>
 
               <a
@@ -1172,14 +1162,14 @@ export default function Home() {
                 rel="noreferrer"
                 className="contact-card"
               >
-                <div className="contact-icon">GH</div>
+                <div className="contact-icon"><Icon name="github" size={22} /></div>
 
                 <div>
                   <span>GitHub</span>
                   <strong>View my repositories</strong>
                 </div>
 
-                <span className="contact-arrow">↗</span>
+                <span className="contact-arrow"><Icon name="external" /></span>
               </a>
 
               <a
@@ -1188,14 +1178,14 @@ export default function Home() {
                 rel="noreferrer"
                 className="contact-card"
               >
-                <div className="contact-icon">in</div>
+                <div className="contact-icon"><Icon name="linkedin" size={22} /></div>
 
                 <div>
                   <span>LinkedIn</span>
                   <strong>Connect with me professionally</strong>
                 </div>
 
-                <span className="contact-arrow">↗</span>
+                <span className="contact-arrow"><Icon name="external" /></span>
               </a>
             </div>
           </Reveal>
