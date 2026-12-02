@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Icon from "./components/Icon";
-import Navbar from "./components/Navbar";
 import Reveal from "./components/Reveal";
 const orbitSkills = [
   {
@@ -35,7 +34,7 @@ const projects = [
     category: "AI",
     year: "2026",
     description:
-      "AI-powered platform that transforms PDF, Word, and text documents into professionally designed PowerPoint presentations.",
+      "Turns PDF, Word, and text documents into editable PowerPoint decks. A FastAPI backend extracts document text, OpenAI structures the slide plan, and python-pptx renders the deck.",
     image: "/slidePilot.png",
     tech: [
       "Next.js",
@@ -43,7 +42,8 @@ const projects = [
       "OpenAI API",
       "Tailwind CSS",
       "Python",
-      "PPTX",
+      "FastAPI",
+      "python-pptx",
     ],
     github: "https://github.com/samaralluqmani/SlidePilot",
     demo: "/SlidePilotvid.mp4",
@@ -57,7 +57,8 @@ const projects = [
       "Multi-role support platform connecting users with verified experts through assistance requests, appointments, real-time chat, notifications, and admin verification workflows.",
     image: "",
     tech: ["Next.js", "TypeScript", "Firebase Auth", "Firestore", "Tailwind CSS"],
-    github: "https://github.com/samaralluqmani/MyBuddyGuide",
+    github: "",
+    repositoryNote: "Private repository",
     demo: "",
     featured: false,
   },
@@ -66,10 +67,11 @@ const projects = [
     category: "Machine Learning",
     year: "2026",
     description:
-      "Machine learning project that analyzes Titanic passenger data and predicts survival using classification techniques.",
+      "Explored survival patterns by passenger class and sex, handled missing ages, and trained a logistic regression classifier. The model reached 79.9% accuracy on the held-out test set.",
     image: "",
     tech: ["Python", "Pandas", "Scikit-learn", "Logistic Regression"],
     github: "https://github.com/samaralluqmani/titanic_survival_analysis",
+    notebook: "https://github.com/samaralluqmani/titanic_survival_analysis/blob/main/Titanic_Survival_Analysis.ipynb",
     demo: "",
     featured: false,
   },
@@ -90,7 +92,7 @@ const projects = [
     category: "Web Development",
     year: "2025",
     description:
-      "Full-stack task management application with authentication, task status tracking, and CRUD functionality.",
+      "A PHP and MySQL web app where signed-in users can create, edit, delete, and track tasks.",
     image: "",
     tech: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
     github: "https://github.com/samaralluqmani/task_manager",
@@ -151,9 +153,7 @@ const certificates = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#070b1d] text-white">
-      {/* Navbar */}
-      <Navbar />
+    <main id="main-content" tabIndex={-1} className="min-h-screen overflow-hidden bg-[#070b1d] text-white">
 
       {/* Hero */}
       <section
@@ -283,7 +283,7 @@ export default function Home() {
           </div>
         </div>
 
-        <a href="#about" className="scroll-indicator" aria-label="Scroll down">
+        <a href="#about" className="scroll-indicator" aria-label="About me">
           <span />
         </a>
       </section>
@@ -474,7 +474,7 @@ export default function Home() {
                         </div>
 
                         <div className="browser-address">
-                          slidepilot.app
+                          SlidePilot preview
                         </div>
                       </div>
 
@@ -603,10 +603,7 @@ export default function Home() {
 
                       <div className="placeholder-grid" />
 
-                      <div className="placeholder-content">
-                        <span className="placeholder-number">
-                          0{index + 2}
-                        </span>
+                      <div className="placeholder-content" aria-hidden="true">
 
                         <span className="placeholder-icon">
                           {project.title === "MyBuddyGuide" && "🤝"}
@@ -640,27 +637,27 @@ export default function Home() {
                         ))}
                       </div>
 
-                      <div className="card-bottom">
+                      {("notebook" in project || "repositoryNote" in project || project.github) && (
+                        <div className="card-bottom">
+                          {project.github ? (
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              GitHub <Icon name="external" size={13} />
+                            </a>
+                          ) : "repositoryNote" in project ? (
+                            <span className="text-sm text-slate-300">{project.repositoryNote}</span>
+                          ) : null}
 
-                        {project.github ? (
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            GitHub <Icon name="external" size={13} />
-                          </a>
-                        ) : (
-                          <span className="text-sm text-slate-500">
-                            Repository coming soon
-                          </span>
-                        )}
-
-                        <span className="project-index">
-                          0{index + 2}
-                        </span>
-
-                      </div>
+                          {"notebook" in project && (
+                            <a href={project.notebook} target="_blank" rel="noreferrer">
+                              View notebook <Icon name="external" size={13} />
+                            </a>
+                          )}
+                        </div>
+                      )}
 
                     </div>
 
@@ -1085,11 +1082,7 @@ export default function Home() {
                           View Credential
                           <Icon name="external" />
                         </a>
-                      ) : (
-                        <span className="text-sm text-slate-500">
-                          Credential link available on request
-                        </span>
-                      )}
+                      ) : null}
                     </div>
                   </div>
                 </article>
@@ -1107,7 +1100,7 @@ export default function Home() {
             </div>
 
             <a href="/Samar_Alluqmani_CV.pdf" target="_blank" rel="noreferrer" className="all-certificates-link">
-              View all certificates
+              View résumé
               <Icon name="arrow" />
             </a>
           </div>
@@ -1192,27 +1185,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="site-footer">
-        <div className="footer-container">
-          <div className="footer-brand">
-            <span className="footer-logo">SA</span>
-
-            <div>
-              <strong>Samar Alluqmani</strong>
-              <span>AI · Data · Technology</span>
-            </div>
-          </div>
-
-          <p className="footer-copy">
-            © {new Date().getFullYear()} Samar Alluqmani. All rights reserved.
-          </p>
-
-          <div className="footer-links">
-            <a href="#home">Back to top ↑</a>
-          </div>
-        </div>
-      </footer>
     </main>
   );
 }

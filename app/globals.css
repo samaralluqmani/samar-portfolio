@@ -1425,6 +1425,8 @@ a {
 }
 
 .card-bottom {
+  flex-wrap: wrap;
+  gap: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2927,8 +2929,10 @@ a {
   left: 0;
   z-index: 100;
   width: 100%;
-  height: 100vh;
-  padding-top: 95px;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: 95px 24px;
 
   visibility: hidden;
   opacity: 0;
@@ -2965,7 +2969,7 @@ a {
 
 .mobile-nav-links > a {
   display: grid;
-  grid-template-columns: 40px 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
 
   padding: 18px 4px;
@@ -2985,13 +2989,6 @@ a {
 .mobile-nav-links > a:hover {
   padding-left: 8px;
   color: #c4b5fd;
-}
-
-.mobile-nav-links > a > span:first-child {
-  color: #6d63a8;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
 }
 
 .mobile-nav-arrow {
@@ -3072,10 +3069,54 @@ a {
   color: #c4b5fd !important;
 }
 
-.mobile-nav-active > span:first-child {
-  color: #a78bfa;
-}
-
 .mobile-nav-active .mobile-nav-arrow {
   color: #c4b5fd;
+}
+
+main > section[id] {
+  scroll-margin-top: 88px;
+}
+
+:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #17112e;
+  transform: translateY(calc(-100% - 20px));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    transform: none !important;
+  }
+
+  .stars,
+  .status-dot,
+  .core-glow,
+  .orbit,
+  .orbit-card,
+  .spark,
+  .scroll-indicator span {
+    animation: none;
+  }
+
+  .mobile-menu {
+    transition: none;
+  }
 }
