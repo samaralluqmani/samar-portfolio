@@ -76,24 +76,13 @@ const projects = [
     featured: false,
   },
   {
-    title: "Customer Churn Analysis",
-    category: "Data Analysis",
-    year: "2026",
-    description:
-      "Customer behavior analysis and machine learning project focused on identifying patterns associated with customer churn.",
-    image: "",
-    tech: ["Python", "Pandas", "Machine Learning", "Data Analysis"],
-    github: "",
-    demo: "",
-    featured: false,
-  },
-  {
     title: "Task Manager",
     category: "Web Development",
     year: "2025",
     description:
       "A PHP and MySQL web app where signed-in users can create, edit, delete, and track tasks.",
-    image: "",
+    image: "/task-manager.webp",
+    imageAlt: "Arabic Task Manager dashboard showing three sample tasks and their statuses",
     tech: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
     github: "https://github.com/samaralluqmani/task_manager",
     demo: "",
@@ -598,22 +587,30 @@ export default function Home() {
                     key={project.title}
                   >
 
-                    {/* Placeholder Preview */}
-                    <div className={`project-placeholder project-placeholder-${index + 1}`}>
-
-                      <div className="placeholder-grid" />
-
-                      <div className="placeholder-content" aria-hidden="true">
-
-                        <span className="placeholder-icon">
-                          {project.title === "MyBuddyGuide" && "🤝"}
-                          {project.title === "Titanic Survival Prediction" && "🚢"}
-                          {project.title === "Customer Churn Analysis" && "📈"}
-                          {project.title === "Task Manager" && "✓"}
-                        </span>
+                    {project.image && project.imageAlt ? (
+                      <a
+                        href={project.image}
+                        className="project-preview"
+                        aria-label={`View full ${project.title} screenshot`}
+                      >
+                        <Image
+                          src={project.image}
+                          alt={project.imageAlt}
+                          fill
+                          sizes="(max-width: 700px) 92vw, (max-width: 1050px) 45vw, 360px"
+                        />
+                      </a>
+                    ) : (
+                      <div className={`project-placeholder project-placeholder-${index + 1}`} aria-hidden="true">
+                        <div className="placeholder-grid" />
+                        <div className="placeholder-content">
+                          <span className="placeholder-icon">
+                            {project.title === "MyBuddyGuide" && "🤝"}
+                            {project.title === "Titanic Survival Prediction" && "🚢"}
+                          </span>
+                        </div>
                       </div>
-
-                    </div>
+                    )}
 
                     <div className="project-card-content">
 
