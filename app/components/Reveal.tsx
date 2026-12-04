@@ -16,18 +16,16 @@ export default function Reveal({
 }: RevealProps) {
   return (
     <motion.div
-      className={className}
+      className={`reveal ${className}`}
       initial={{
-        opacity: 0,
-        y: 35,
+        y: 20,
       }}
       whileInView={{
-        opacity: 1,
         y: 0,
       }}
       viewport={{
         once: true,
-        amount: 0.15,
+        amount: 0.05,
       }}
       transition={{
         duration: 0.65,
