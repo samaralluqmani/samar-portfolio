@@ -67,11 +67,22 @@ const projects = [
     category: "Machine Learning",
     year: "2026",
     description:
-      "Explored survival patterns by passenger class and sex, handled missing ages, and trained a logistic regression classifier. The model reached 79.9% accuracy on the held-out test set.",
+      "Explored survival patterns by passenger class and sex, handled missing ages, and trained a logistic regression classifier. The project README reports 79.9% accuracy on the held-out test set.",
     image: "",
     tech: ["Python", "Pandas", "Scikit-learn", "Logistic Regression"],
     github: "https://github.com/samaralluqmani/titanic_survival_analysis",
     notebook: "https://github.com/samaralluqmani/titanic_survival_analysis/blob/main/Titanic_Survival_Analysis.ipynb",
+    demo: "",
+    featured: false,
+  },
+  {
+    title: "Customer Churn Analysis",
+    category: "Data Analysis",
+    year: "2026",
+    description: "Explores customer churn patterns and evaluates classification models using precision, recall, and decision thresholds.",
+    image: "",
+    tech: ["Python", "Pandas", "Machine Learning", "Data Analysis"],
+    github: "",
     demo: "",
     featured: false,
   },
@@ -607,6 +618,7 @@ export default function Home() {
                           <span className="placeholder-icon">
                             {project.title === "MyBuddyGuide" && "🤝"}
                             {project.title === "Titanic Survival Prediction" && "🚢"}
+                            {project.title === "Customer Churn Analysis" && "📈"}
                           </span>
                         </div>
                       </div>
