@@ -153,7 +153,14 @@ export default function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={closeMenu}
+                  onClick={() => {
+                    closeMenu();
+                    const section = document.getElementById(link.id);
+                    if (section) {
+                      section.setAttribute("tabindex", "-1");
+                      section.focus({ preventScroll: true });
+                    }
+                  }}
                   aria-current={activeSection === link.id ? "location" : undefined}
                   className={
                     activeSection === link.id
