@@ -76,17 +76,6 @@ const projects = [
     featured: false,
   },
   {
-    title: "Customer Churn Analysis",
-    category: "Data Analysis",
-    year: "2026",
-    description: "Explores customer churn patterns and evaluates classification models using precision, recall, and decision thresholds.",
-    image: "",
-    tech: ["Python", "Pandas", "Machine Learning", "Data Analysis"],
-    github: "",
-    demo: "",
-    featured: false,
-  },
-  {
     title: "Task Manager",
     category: "Web Development",
     year: "2025",
@@ -618,7 +607,6 @@ export default function Home() {
                           <span className="placeholder-icon">
                             {project.title === "MyBuddyGuide" && "🤝"}
                             {project.title === "Titanic Survival Prediction" && "🚢"}
-                            {project.title === "Customer Churn Analysis" && "📈"}
                           </span>
                         </div>
                       </div>
