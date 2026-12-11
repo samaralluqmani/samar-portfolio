@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const navLinks = [
   { name: "Home", href: "#home", id: "home" },
@@ -15,6 +15,8 @@ const navLinks = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -54,9 +56,31 @@ export default function Navbar() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const desktop = window.matchMedia("(min-width: 1051px)");
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    const handleResize = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", handleEscape);
+    desktop.addEventListener("change", handleResize);
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+      desktop.removeEventListener("change", handleResize);
+    };
+  }, [menuOpen]);
+
   return (
     <header className="site-navbar">
-      <nav className="navbar-container">
+      <nav className="navbar-container" aria-label="Main navigation">
         {/* Logo */}
         <a
           href="#home"
@@ -81,6 +105,7 @@ export default function Navbar() {
                   : ""
               }`}
               href={link.href}
+              aria-current={activeSection === link.id ? "location" : undefined}
             >
               {link.name}
             </a>
@@ -98,6 +123,7 @@ export default function Navbar() {
           </a>
 
           <button
+            ref={menuButton}
             type="button"
             className={`menu-button ${
               menuOpen ? "menu-open" : ""
@@ -105,6 +131,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle navigation"
             aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             <span />
             <span />
@@ -114,30 +141,36 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         <div
+          id="mobile-navigation"
+          inert={!menuOpen}
           className={`mobile-menu ${
             menuOpen ? "mobile-menu-open" : ""
           }`}
         >
           <div className="mobile-menu-inner">
             <div className="mobile-nav-links">
-              {navLinks.map((link, index) => (
+              {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={closeMenu}
+                  onClick={() => {
+                    closeMenu();
+                    const section = document.getElementById(link.id);
+                    if (section) {
+                      section.setAttribute("tabindex", "-1");
+                      section.focus({ preventScroll: true });
+                    }
+                  }}
+                  aria-current={activeSection === link.id ? "location" : undefined}
                   className={
                     activeSection === link.id
                       ? "mobile-nav-active"
                       : ""
                   }
                 >
-                  <span>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
                   {link.name}
 
-                  <span className="mobile-nav-arrow">
+                  <span className="mobile-nav-arrow" aria-hidden="true">
                     ↗
                   </span>
                 </a>

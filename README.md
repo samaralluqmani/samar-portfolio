@@ -28,7 +28,7 @@ Repository: https://github.com/samaralluqmani/SlidePilot
 ### MyBuddyGuide
 Multi-role support platform connecting users with verified experts through assistance requests, appointments, real-time chat, notifications, email verification, and admin approval workflows.
 
-Repository: https://github.com/samaralluqmani/MyBuddyGuide
+Source code is in a private repository.
 
 ## Contact
 
